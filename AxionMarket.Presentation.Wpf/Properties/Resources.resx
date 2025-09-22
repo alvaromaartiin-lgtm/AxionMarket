@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Axion Market Punto de Venta</value>
+  </data>
+  <data name="ProductAddedFormat" xml:space="preserve">
+    <value>Producto agregado: {0}</value>
+  </data>
+  <data name="SaleCleared" xml:space="preserve">
+    <value>Venta limpiada</value>
+  </data>
+  <data name="SaleWithoutLines" xml:space="preserve">
+    <value>Agregue productos antes de cobrar</value>
+  </data>
+  <data name="PaymentInsufficient" xml:space="preserve">
+    <value>El importe entregado es insuficiente</value>
+  </data>
+  <data name="SaleCompletedFormat" xml:space="preserve">
+    <value>Venta registrada. Cambio: {0:C2}</value>
+  </data>
+  <data name="ProductsLoadedFormat" xml:space="preserve">
+    <value>{0} productos cargados</value>
+  </data>
+  <data name="CustomersLoadedFormat" xml:space="preserve">
+    <value>{0} clientes cargados</value>
+  </data>
+  <data name="SuppliersLoadedFormat" xml:space="preserve">
+    <value>{0} proveedores cargados</value>
+  </data>
+  <data name="PurchasesDataLoaded" xml:space="preserve">
+    <value>Datos de compras cargados</value>
+  </data>
+  <data name="PurchaseWithoutSupplier" xml:space="preserve">
+    <value>Seleccione un proveedor</value>
+  </data>
+  <data name="PurchaseWithoutLines" xml:space="preserve">
+    <value>Agregue líneas de compra</value>
+  </data>
+  <data name="PurchaseCompleted" xml:space="preserve">
+    <value>Compra registrada correctamente</value>
+  </data>
+  <data name="ReportsLoaded" xml:space="preserve">
+    <value>Informes actualizados</value>
+  </data>
+  <data name="CashSummaryLoaded" xml:space="preserve">
+    <value>Resumen cargado</value>
+  </data>
+  <data name="MenuArchivo" xml:space="preserve">
+    <value>Archivo</value>
+  </data>
+  <data name="MenuArchivoSalir" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="MenuEdicion" xml:space="preserve">
+    <value>Edición</value>
+  </data>
+  <data name="MenuEdicionProductos" xml:space="preserve">
+    <value>Productos</value>
+  </data>
+  <data name="MenuEdicionClientes" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="MenuEdicionProveedores" xml:space="preserve">
+    <value>Proveedores</value>
+  </data>
+  <data name="MenuCaja" xml:space="preserve">
+    <value>Caja</value>
+  </data>
+  <data name="MenuCajaPos" xml:space="preserve">
+    <value>Punto de venta</value>
+  </data>
+  <data name="MenuCajaGestion" xml:space="preserve">
+    <value>Gestión de caja</value>
+  </data>
+  <data name="MenuAlmacen" xml:space="preserve">
+    <value>Almacén</value>
+  </data>
+  <data name="MenuAlmacenCompras" xml:space="preserve">
+    <value>Compras</value>
+  </data>
+  <data name="MenuListados" xml:space="preserve">
+    <value>Listados</value>
+  </data>
+  <data name="MenuListadosReportes" xml:space="preserve">
+    <value>Reportes</value>
+  </data>
+  <data name="MenuUtilidades" xml:space="preserve">
+    <value>Utilidades</value>
+  </data>
+  <data name="MenuUtilidadesBackup" xml:space="preserve">
+    <value>Respaldo</value>
+  </data>
+  <data name="MenuAyuda" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="MenuAyudaAcerca" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+</root>

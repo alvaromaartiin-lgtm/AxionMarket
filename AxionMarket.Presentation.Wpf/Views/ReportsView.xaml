@@ -1,0 +1,92 @@
+<UserControl x:Class="AxionMarket.Presentation.Wpf.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Loaded="UserControl_Loaded">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Desde" />
+                <DatePicker SelectedDate="{Binding FromDate}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Hasta" />
+                <DatePicker SelectedDate="{Binding ToDate}" />
+            </StackPanel>
+            <Button Content="Cargar" Command="{Binding LoadReportsCommand}" VerticalAlignment="Bottom" />
+        </StackPanel>
+        <TabControl Grid.Row="1" Margin="0,8">
+            <TabItem Header="Ventas por día">
+                <DataGrid ItemsSource="{Binding SalesByDate}" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Fecha" Binding="{Binding Date, StringFormat=d}" />
+                        <DataGridTextColumn Header="Grupo" Binding="{Binding Group}" />
+                        <DataGridTextColumn Header="Neto" Binding="{Binding NetTotal, StringFormat=F2}" />
+                        <DataGridTextColumn Header="IVA" Binding="{Binding VatTotal, StringFormat=F2}" />
+                        <DataGridTextColumn Header="Total" Binding="{Binding GrandTotal, StringFormat=F2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Productos">
+                <DataGrid ItemsSource="{Binding SalesByProduct}" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Producto" Binding="{Binding Group}" Width="2*" />
+                        <DataGridTextColumn Header="Total" Binding="{Binding GrandTotal, StringFormat=F2}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Clientes">
+                <DataGrid ItemsSource="{Binding SalesByCustomer}" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Cliente" Binding="{Binding Group}" Width="2*" />
+                        <DataGridTextColumn Header="Total" Binding="{Binding GrandTotal, StringFormat=F2}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Pagos">
+                <DataGrid ItemsSource="{Binding SalesByPayment}" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Método" Binding="{Binding Group}" />
+                        <DataGridTextColumn Header="Importe" Binding="{Binding GrandTotal, StringFormat=F2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="IVA">
+                <DataGrid ItemsSource="{Binding VatSummary}" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Tipo" Binding="{Binding VatRate}" />
+                        <DataGridTextColumn Header="Base" Binding="{Binding TaxBase, StringFormat=F2}" />
+                        <DataGridTextColumn Header="IVA" Binding="{Binding VatAmount, StringFormat=F2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Stock bajo">
+                <DataGrid ItemsSource="{Binding LowStock}" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Producto" Binding="{Binding ProductName}" Width="2*" />
+                        <DataGridTextColumn Header="Actual" Binding="{Binding Quantity}" />
+                        <DataGridTextColumn Header="Mínimo" Binding="{Binding MinimumStock}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Margen">
+                <DataGrid ItemsSource="{Binding GrossMargins}" AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Producto" Binding="{Binding ProductName}" Width="2*" />
+                        <DataGridTextColumn Header="Ingresos" Binding="{Binding Revenue, StringFormat=F2}" />
+                        <DataGridTextColumn Header="Coste" Binding="{Binding Cost, StringFormat=F2}" />
+                        <DataGridTextColumn Header="Margen" Binding="{Binding Margin, StringFormat=F2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" />
+    </Grid>
+</UserControl>
