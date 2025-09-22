@@ -1,0 +1,58 @@
+<UserControl x:Class="AxionMarket.Presentation.Wpf.Views.CashView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <GroupBox Header="Apertura / Cierre" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Importe de apertura" />
+                    <TextBox Width="120" Text="{Binding OpeningAmount, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <Button Content="Abrir" Command="{Binding OpenSessionCommand}" VerticalAlignment="Bottom" Margin="0,0,12,0" />
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Importe de cierre" />
+                    <TextBox Width="120" Text="{Binding ClosingAmount, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <Button Content="Cerrar" Command="{Binding CloseSessionCommand}" VerticalAlignment="Bottom" />
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Grid.Row="1" Header="Movimientos" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Importe" />
+                    <TextBox Width="120" Text="{Binding MovementAmount, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Descripción" />
+                    <TextBox Width="240" Text="{Binding MovementDescription, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <Button Content="Ingreso" Command="{Binding CashInCommand}" VerticalAlignment="Bottom" Margin="0,0,12,0" />
+                <Button Content="Retiro" Command="{Binding CashOutCommand}" VerticalAlignment="Bottom" />
+            </StackPanel>
+        </GroupBox>
+        <StackPanel Grid.Row="2">
+            <Button Content="Resumen de hoy" Command="{Binding LoadSummaryCommand}" HorizontalAlignment="Left" Margin="0,0,0,8" />
+            <Border BorderBrush="Gray" BorderThickness="1" Padding="8" Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="Resumen de caja" FontWeight="Bold" FontSize="16" />
+                    <TextBlock Text="{Binding Summary.SessionId, StringFormat=ID: {0}}" />
+                    <TextBlock Text="{Binding Summary.OpenedAt, StringFormat=Apertura: {0:G}}" />
+                    <TextBlock Text="{Binding Summary.ClosedAt, StringFormat=Cierre: {0:G}}" />
+                    <TextBlock Text="{Binding Summary.SalesTotal, StringFormat=Ventas: {0:F2}}" />
+                    <TextBlock Text="{Binding Summary.CashIn, StringFormat=Ingresos: {0:F2}}" />
+                    <TextBlock Text="{Binding Summary.CashOut, StringFormat=Retiros: {0:F2}}" />
+                    <TextBlock Text="{Binding Summary.Difference, StringFormat=Diferencia: {0:F2}}" />
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{Binding StatusMessage}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

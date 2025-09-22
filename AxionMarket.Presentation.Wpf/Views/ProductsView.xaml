@@ -1,0 +1,46 @@
+<UserControl x:Class="AxionMarket.Presentation.Wpf.Views.ProductsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Loaded="OnLoaded">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,12,0">
+            <TextBlock Text="Nuevo producto" FontSize="16" FontWeight="Bold" Margin="0,0,0,8" />
+            <TextBlock Text="SKU" Margin="0,0,0,2" />
+            <TextBox Text="{Binding Sku, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6" />
+            <TextBlock Text="Código de barras" Margin="0,0,0,2" />
+            <TextBox Text="{Binding Barcode, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6" />
+            <TextBlock Text="Descripción" Margin="0,0,0,2" />
+            <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6" />
+            <TextBlock Text="Precio" Margin="0,0,0,2" />
+            <TextBox Text="{Binding Price1, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6" />
+            <TextBlock Text="IVA %" Margin="0,0,0,2" />
+            <TextBox Text="{Binding VatRate, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6" />
+            <Button Content="Guardar" Command="{Binding CreateCommand}" Margin="0,4,0,6" />
+            <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" />
+        </StackPanel>
+        <GroupBox Grid.Column="1" Header="Productos">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DataGrid ItemsSource="{Binding Products}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="SKU" Binding="{Binding Sku}" Width="*" />
+                        <DataGridTextColumn Header="Descripción" Binding="{Binding Description}" Width="2*" />
+                        <DataGridTextColumn Header="Precio" Binding="{Binding Price1, StringFormat=F2}" Width="*" />
+                        <DataGridTextColumn Header="IVA" Binding="{Binding VatRate}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button Grid.Row="1" Content="Actualizar" Command="{Binding LoadCommand}" HorizontalAlignment="Right" Margin="0,8,0,0" />
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>
