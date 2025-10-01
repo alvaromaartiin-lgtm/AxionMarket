@@ -1,0 +1,15 @@
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.db
+*.db-journal
+*.log
+**/bin/
+**/obj/
+/.vs/
+/TestResults/
+/.idea/
+/.vscode/
+AxionMarket2025.Presentation.Wpf/Logs/
