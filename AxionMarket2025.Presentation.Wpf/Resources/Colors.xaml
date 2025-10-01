@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="ColorPrincipal">#FF4FC3F7</Color>
+    <Color x:Key="ColorCobalto">#FF0047AB</Color>
+    <Color x:Key="ColorSecundario">#FFFFFFFF</Color>
+    <Color x:Key="ColorGrisSuave">#FFF0F4F8</Color>
+
+    <SolidColorBrush x:Key="PincelPrincipal" Color="{StaticResource ColorPrincipal}" />
+    <SolidColorBrush x:Key="PincelCobalto" Color="{StaticResource ColorCobalto}" />
+    <SolidColorBrush x:Key="PincelSecundario" Color="{StaticResource ColorSecundario}" />
+    <SolidColorBrush x:Key="PincelGrisSuave" Color="{StaticResource ColorGrisSuave}" />
+    <SolidColorBrush x:Key="PincelTextoPrincipal" Color="#FF0A1326" />
+    <SolidColorBrush x:Key="PincelTextoSecundario" Color="#FF3E4C6D" />
+</ResourceDictionary>

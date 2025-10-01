@@ -1,0 +1,94 @@
+<Window x:Class="AxionMarket2025.Presentation.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:AxionMarket2025.Presentation.Wpf.Views"
+        mc:Ignorable="d"
+        Title="Axion Market 2025" Height="900" Width="1400"
+        WindowStartupLocation="CenterScreen">
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static ApplicationCommands.Close}" Executed="Cerrar_Executed" />
+    </Window.CommandBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border Background="{StaticResource PincelCobalto}" Padding="24" Grid.Row="0">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="AXION" Foreground="White" FontSize="32" FontWeight="Bold" />
+                    <TextBlock Text=" MARKET" Foreground="{StaticResource PincelPrincipal}" FontSize="32" FontWeight="Bold" />
+                    <TextBlock Text=" 2025" Foreground="White" FontSize="24" FontWeight="SemiBold" Margin="8,0,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                    <TextBlock Text="Sistema de punto de venta e inventario" Foreground="White" HorizontalAlignment="Right" />
+                    <TextBlock Text="Innovación para tu comercio" Foreground="White" Opacity="0.7" HorizontalAlignment="Right" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Menu Grid.Row="1" Background="{StaticResource PincelPrincipal}" Foreground="White" FontWeight="SemiBold">
+            <MenuItem Header="Archivo">
+                <MenuItem Header="Artículos" Command="{Binding CambiarVistaCommand}" CommandParameter="Articulos" />
+                <MenuItem Header="Familias de artículos" Command="{Binding CambiarVistaCommand}" CommandParameter="Familias" />
+                <MenuItem Header="Dependientes" Command="{Binding CambiarVistaCommand}" CommandParameter="Empleados" />
+                <MenuItem Header="Clientes" Command="{Binding CambiarVistaCommand}" CommandParameter="Clientes" />
+                <MenuItem Header="Proveedores" Command="{Binding CambiarVistaCommand}" CommandParameter="Proveedores" />
+                <Separator />
+                <MenuItem Header="Salir" Command="{x:Static ApplicationCommands.Close}" />
+            </MenuItem>
+            <MenuItem Header="Edición">
+                <MenuItem Header="Gestionar configuraciones" Command="{Binding CambiarVistaCommand}" CommandParameter="Configuracion" />
+            </MenuItem>
+            <MenuItem Header="Caja">
+                <MenuItem Header="Terminal punto de venta" Command="{Binding CambiarVistaCommand}" CommandParameter="POS" />
+                <MenuItem Header="Tickets emitidos" Command="{Binding CambiarVistaCommand}" CommandParameter="TicketsEmitidos" />
+                <MenuItem Header="Tickets pendientes" Command="{Binding CambiarVistaCommand}" CommandParameter="TicketsPendientes" />
+                <MenuItem Header="Movimientos de caja" Command="{Binding CambiarVistaCommand}" CommandParameter="MovimientosCaja" />
+                <MenuItem Header="Arqueo de caja" Command="{Binding CambiarVistaCommand}" CommandParameter="ArqueoCaja" />
+                <MenuItem Header="Facturación" Command="{Binding CambiarVistaCommand}" CommandParameter="Reportes" />
+                <MenuItem Header="Abrir cajón portamonedas" Command="{Binding CambiarVistaCommand}" CommandParameter="Caja" />
+            </MenuItem>
+            <MenuItem Header="Almacén">
+                <MenuItem Header="Entradas de mercancía" Command="{Binding CambiarVistaCommand}" CommandParameter="EntradasAlmacen" />
+                <MenuItem Header="Movimientos de almacén" Command="{Binding CambiarVistaCommand}" CommandParameter="MovimientosAlmacen" />
+            </MenuItem>
+            <MenuItem Header="Listados">
+                <MenuItem Header="Listados de ventas" Command="{Binding CambiarVistaCommand}" CommandParameter="Reportes" />
+                <MenuItem Header="Listados de compras" Command="{Binding CambiarVistaCommand}" CommandParameter="Reportes" />
+                <MenuItem Header="Clientes y proveedores" Command="{Binding CambiarVistaCommand}" CommandParameter="Reportes" />
+            </MenuItem>
+            <MenuItem Header="Utilidades">
+                <MenuItem Header="Configuración general" Command="{Binding CambiarVistaCommand}" CommandParameter="Configuracion" />
+                <MenuItem Header="Dispositivos" Command="{Binding CambiarVistaCommand}" CommandParameter="Configuracion" />
+                <MenuItem Header="LOPD" Command="{Binding CambiarVistaCommand}" CommandParameter="Configuracion" />
+            </MenuItem>
+            <MenuItem Header="Ayuda">
+                <MenuItem Header="Acerca de" Click="Ayuda_Click" />
+            </MenuItem>
+        </Menu>
+        <Border Grid.Row="2" Margin="24" CornerRadius="18" Background="White" Padding="24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16" VerticalAlignment="Center">
+                    <materialDesign:PackIcon Kind="Store" Width="36" Height="36" Foreground="{StaticResource PincelCobalto}" />
+                    <TextBlock Text="{Binding TituloSeccion}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource PincelCobalto}" Margin="12,0,0,0" />
+                </StackPanel>
+                <ContentControl Grid.Row="1" Content="{Binding VistaActual}" />
+            </Grid>
+        </Border>
+        <StatusBar Grid.Row="3" Background="{StaticResource PincelCobalto}" Foreground="White">
+            <StatusBarItem Content="Axion Market 2025 - Listo para vender" />
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding TituloSeccion}" Opacity="0.7" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

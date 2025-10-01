@@ -1,0 +1,94 @@
+<UserControl x:Class="AxionMarket2025.Presentation.Wpf.Views.AlmacenView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
+             d:DesignHeight="680" d:DesignWidth="1100">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <DatePicker SelectedDate="{Binding FechaInicio}" Width="180" materialDesign:HintAssist.Hint="Desde" />
+            <DatePicker SelectedDate="{Binding FechaFin}" Width="180" Margin="12,0,0,0" materialDesign:HintAssist.Hint="Hasta" />
+            <Button Content="Actualizar" Margin="16,0,0,0" Command="{Binding CargarCommand}" Style="{StaticResource BotonPrincipal}" />
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.6*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="1.8*" />
+            </Grid.ColumnDefinitions>
+            <Border Background="{StaticResource PincelGrisSuave}" CornerRadius="12" Padding="12">
+                <DataGrid ItemsSource="{Binding Movimientos}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          materialDesign:DataGridAssist.CellPadding="8">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Fecha" Binding="{Binding Fecha, StringFormat=dd/MM/yyyy}" Width="130" />
+                        <DataGridTextColumn Header="Artículo" Binding="{Binding ArticuloNombre}" Width="*" />
+                        <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="120" />
+                        <DataGridTextColumn Header="Cantidad" Binding="{Binding Cantidad}" Width="110" />
+                        <DataGridTextColumn Header="Referencia" Binding="{Binding Referencia}" Width="180" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+            <Border Grid.Column="2" Background="{StaticResource PincelGrisSuave}" CornerRadius="12" Padding="24">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Entrada de mercancía" FontSize="20" FontWeight="Bold"
+                                   Foreground="{StaticResource PincelCobalto}" />
+                        <ComboBox ItemsSource="{Binding Proveedores}" SelectedItem="{Binding ProveedorSeleccionado}"
+                                  DisplayMemberPath="Nombre" Margin="0,12,0,0"
+                                  materialDesign:HintAssist.Hint="Proveedor" />
+                        <TextBox Text="{Binding Referencia}" materialDesign:HintAssist.Hint="Referencia o factura" Margin="0,8,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,8">
+                        <ComboBox Width="220" ItemsSource="{Binding Articulos}" SelectedItem="{Binding ArticuloSeleccionado}"
+                                  DisplayMemberPath="Nombre" materialDesign:HintAssist.Hint="Artículo" />
+                        <TextBox Width="80" Margin="12,0,0,0"
+                                 Text="{Binding Cantidad, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="Cant." />
+                        <TextBox Width="110" Margin="12,0,0,0"
+                                 Text="{Binding CostoUnitario, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="Costo" />
+                        <Button Content="Agregar" Margin="12,0,0,0" Command="{Binding AgregarLineaEntradaCommand}" Style="{StaticResource BotonPrincipal}" />
+                    </StackPanel>
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding LineasEntrada}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              materialDesign:DataGridAssist.CellPadding="8">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Artículo" Binding="{Binding Articulo.Nombre}" Width="*" />
+                            <DataGridTextColumn Header="Cantidad" Binding="{Binding Cantidad}" Width="110" />
+                            <DataGridTextColumn Header="Costo" Binding="{Binding Costo, StringFormat=C}" Width="120" />
+                            <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=C}" Width="120" />
+                            <DataGridTemplateColumn Header="Quitar" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✖" Width="32" Height="32"
+                                                Style="{StaticResource BotonPrincipal}"
+                                                Command="{Binding DataContext.QuitarLineaEntradaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                        <Button Content="Registrar entrada" Command="{Binding RegistrarEntradaCommand}" Style="{StaticResource BotonPrincipal}" Width="180" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
